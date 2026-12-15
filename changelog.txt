@@ -1,0 +1,23 @@
+=== v1.0 (2026-12-10) ===
+Schema:
+{"date":"YYYY-MM-DD","checkin_time":"HH:MM","meds_taken":false,"energy":"","wake":"","out_of_bed":"","bed_lag_min":0,"morning_note":"","weight":null,"exercise":"","target":0,"rating":"","foods":[],"est_calories":0,"yesterday_reflection":{"mood":"","win":"","friction":""}}
+
+Morning Check-In Questions ("Give me the day's tasks"):
+1. Medication reminder: Did you take your medication?
+2. Energy check:
+   - Good Energy: Rested, alert, and mentally clear; tasks feel approachable with minimal friction.
+   - Steady: Baseline and functional; able to get through normal daily routines at a reasonable pace.
+   - Low Battery: Physically tired, sluggish, or drained; basic low-friction tasks are doable, bigger efforts feel harder.
+   - Brain Offline: High mental fog, overwhelm, or executive dysfunction; even simple decisions feel sticky.
+3. Sleep & morning context: What time did you wake up, what time did you get out of bed, and any morning notes?
+4. Weight: Any weigh-in today? (Optional)
+5. Daily bodyweight exercise: One adaptive prompt (rated Too Easy / Just Right / Too Hard).
+
+Next-Morning Closeout Questions (when triggering next day's tasks):
+1. Overall mood & vibe: How did yesterday feel overall?
+2. One win or productive moment: What's one thing you got done—even something small?
+3. Any friction or stumble: Did anything trip you up, drain you, or throw you off track?
+
+=== Changes ===
+2026-12-10: Started v1.0 logging workflow.
+2026-12-12 (v1.2): Added top-level "notes" array (list of timestamped strings) for real-time mid-day observations, symptoms, and sensory notes; backfilled Day 1 ("notes": []) and moved Day 2's 15:29 shirt irritation note from yesterday_reflection.friction into Day 2's "notes".
