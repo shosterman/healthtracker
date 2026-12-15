@@ -1955,7 +1955,21 @@ Schema:
     // 9. INITIALIZATION & EVENT LISTENERS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      loadJsonlFromText(DEFAULT_JSONL, 'Built-in Sample', false);
+  // Load the built-in sample first as a fallback
+  loadJsonlFromText(DEFAULT_JSONL, 'Built-in Sample', false);
+
+  // Automatically load the real check-in data from GitHub
+  fetch('./checkin.jsonl', { cache: 'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('File not found');
+      return response.text();
+    })
+    .then(text => {
+      loadJsonlFromText(text, 'checkin.jsonl', true);
+    })
+    .catch(error => {
+      console.log('Using built-in sample data:', error);
+    });
 
       // Physician Summary Toggle & Print
       document.getElementById('toggleClinicalBtn').addEventListener('click', () => {
